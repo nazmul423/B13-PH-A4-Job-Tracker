@@ -47,19 +47,19 @@ function toggleStyle(id) {
    
 
 
-//     if (id == 'interview-filter-btn') {
-//         allCardSection.classList.add('hidden');
-//         filterSection.classList.remove('hidden')
-//         renderInterview()
-//     } else if (id == 'all-filter-btn') {
-//         allCardSection.classList.remove('hidden');
-//         filterSection.classList.add('hidden')
-//     } else if (id == 'rejected-filter-btn') {
-//         allCardSection.classList.add('hidden');
-//         filterSection.classList.remove('hidden')
-//         renderRejected()
-//     }
-// }
+    if (id == 'interview-filter-btn') {
+        allCardSection.classList.add('hidden');
+        filterSection.classList.remove('hidden')
+        renderInterview()
+    } else if (id == 'all-filter-btn') {
+        allCardSection.classList.remove('hidden');
+        filterSection.classList.add('hidden')
+    } else if (id == 'rejected-filter-btn') {
+        allCardSection.classList.add('hidden');
+        filterSection.classList.remove('hidden')
+        renderRejected()
+    }
+}
 
 
 
