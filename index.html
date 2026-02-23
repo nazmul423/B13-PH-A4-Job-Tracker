@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Tailwind Connect-->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Font Connect -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="font-family: " Geist", sans-serif;">
+    <header class="w-[80%] mx-auto">
+        <h1 class="text-5xl font-bold text-[#002C5C] pt-[60px] pb-8">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-5">
+            <div class="bg-white-200 w-[359.33] h-[97] border border-gray-200 p-4 rounded-lg">
+                <p>Total</p>
+                <p id="total" class="text-4xl text-[#002C5C] font-semibold">0</p>
+            </div>
+
+            <div class="bg-white-200 w-[359.33] h-[97] border border-gray-200 p-4 rounded-lg">
+                <p>Interview</p>
+                <p id="interviewCount" class="text-4xl text-[#002C5C] font-semibold">0</p>
+            </div>
+
+            <div class="bg-white-200 w-[359.33] h-[97] border border-gray-200 p-4 rounded-lg">
+                <p>Rejected</p>
+                <p id="rejectedCount" class="text-4xl text-[#002C5C] font-semibold">0</p>
+            </div>
+        </div>
+    </header>
+
+    <hr class="my-5 border border-gray-200  rounded-lg w-[80%] mx-auto mb-[30px]">
+
+    <main class="w-[80%] mx-auto">
+
+        <!-- Available Jobs -->
+        <div class="flex justify-between items-center b-4 pb-6">
+            <h2 class="text-2xl font-semibold">Available Jobs</h2>
+            <p>8 Jobs</p>
+        </div>
+
+
+        <!-- Button Section -->
+
+        <div class="mb-8">
+            <button onclick="toggleStyle('all-filter-btn')"
+                class="bg-[3B82F6] text-black px-5 py-2 rounded-lg cursor-pointer hover: text-white bg-black"
+                id="all-filter-btn">All</button>
+            <button onclick="toggleStyle('interview-filter-btn')"
+                class="text-black border border-gray-200 px-5 py-2 rounded-lg cursor-pointer"
+                id="interview-filter-btn">Interview</button>
+            <button onclick="toggleStyle('rejected-filter-btn')"
+                class="text-black border border-gray-200 px-5 py-2 rounded-lg cursor-pointer"
+                id="rejected-filter-btn">Rejected</button>
+        </div>
+
+        <!-- Filtered card -->
+
+        <section id="filtered-section" class="hidden space-y-5">
+
+        </section>
+
+        <section id="allCards" class="space-y-6 pb-6">
+
+            <!-- card 1 -->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">Mobile First Corp</p>
+                        <p class="jobTitle">React Native Developer</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">Remote • Full-time • $130,000 - $175,000</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Build cross-platform mobile applications using React Native. Work on products
+                            used by millions of users worldwide.</p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+
+            <!-- card 2 -->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">WebFlow Agency</p>
+                        <p class="jobTitle">Web Designer & Developer</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">Los Angeles, CA
+                            •
+                            Part-time
+                            •
+                            $80,000 - $120,000</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Create stunning web experiences for high-profile clients. Must have portfolio
+                            and experience with modern web design trends.</p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+            <!-- Card-3 -->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">DataViz Solutions</p>
+                        <p class="jobTitle">Data Visualization Specialist</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">Boston, MA
+                            •
+                            Full-time
+                            •
+                            $125,000 - $165,000</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Transform complex data into compelling visualizations. Required skills: D3.js,
+                            React, and strong analytical thinking.
+                        </p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+
+            <!-- card 4 -->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">CloudFirst Inc</p>
+                        <p class="jobTitle">Backend Developer</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">Seattle, WA
+                            •
+                            Full-time
+                            •
+                            $140,000 - $190,000</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Design and maintain scalable backend systems using Python and AWS. Work with
+                            modern DevOps practices and cloud infrastructure.</p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+
+            <!-- card 5-->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">Innovation Labs</p>
+                        <p class="jobTitle">UI/UX Engineer</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">Austin, TX
+                            •
+                            Full-time
+                            •
+                            $110,000 - $150,000</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Create beautiful and functional user interfaces for our suite of products.
+                            Strong design skills and frontend development expertise required.</p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+            <!-- Card-6 -->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">MegaCorp Solutions</p>
+                        <p class="jobTitle">JavaScript Developer</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">New York, NY
+                            •
+                            Full-time
+                            •
+                            $130,000 - $170,00</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Build enterprise applications with JavaScript and modern frameworks. We offer
+                            competitive compensation, health insurance, and professional development opportunities.</p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+            <!-- card- 7 -->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">StartupXYZ</p>
+                        <p class="jobTitle">Full Stack Engineer</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">Remote
+                            •
+                            Full-time
+                            •
+                            $120,000 - $160,000</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Join our fast-growing startup and work on our core platform. Experience with
+                            Node.js and React required. Great benefits and equity package included.</p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+            <!-- Card-3 -->
+            <div class="card flex justify-between border border-gray-200 p-8 rounded-lg">
+                <!-- main part 1 -->
+                <div class="space-y-4">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="companyName text-4xl font-semibold pb-3">Mobile First Corp</p>
+                        <p class="jobTitle">React Native Developer</p>
+                    </div>
+
+                    <!-- part 2 -->
+                    <div class="space-y-4">
+                        <p class="light">Remote • Full-time • $130,000 - $175,000</p>
+                    </div>
+
+                    <!-- part 3 -->
+                    <div class="space-y-4">
+                        <p class="status bg-[#002C5C] text-center text-white w-[113px] px-3 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105">Not Applied
+                        </p>
+                        <p class="notes">Build cross-platform mobile applications using React Native. Work on
+                            products
+                            used by millions of users worldwide.</p>
+                    </div>
+
+                    <!-- Part-4 Button -->
+                    <div class="space-y-6">
+                        <button class="interview-btn border border-green-500 text-green-500 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">INTERVIEW</button>
+                        <button class="rejected-btn border border-red-500 text-red-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-green hover:scale-105 cursor-pointer">REJECTED</button>
+                    </div>
+
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button class="delete-btn w-[113px] bg-[#002C5C] text-white px-4 py-2 rounded-lg transition-all duration-200 
+                      hover:bg-[#002C5C] hover:text-white hover:scale-105 cursor-pointer">Delete</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
