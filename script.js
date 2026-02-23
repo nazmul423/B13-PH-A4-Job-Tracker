@@ -16,40 +16,37 @@ const filterSection = document.getElementById('filtered-section')
 
 
 function calculateCount() {
-    total.innerText = allCardSection.children.length //3
+    total.innerText = allCardSection.children.length 
     interviewCount.innerText = interviewList.length
     rejectedCount.innerText = rejectedList.length
 }
 
 calculateCount()
 
-// step 1;
+
 function toggleStyle(id) {
-    // adding gray bg for all
+    
     allFilterBtn.classList.add('bg-gray-300', 'text-black')
     interviewFilterBtn.classList.add('bg-gray-300', 'text-black')
     rejectedFilterBtn.classList.add('bg-gray-300', 'text-black')
 
-    // if any button has black then remove
+    
     allFilterBtn.classList.remove('bg-black', 'text-white')
     interviewFilterBtn.classList.remove('bg-black', 'text-white')
     rejectedFilterBtn.classList.remove('bg-black', 'text-white')
 
-    // console.log(id);
-    const selected = document.getElementById(id)//this is the button that clicked for filter
+    
+    const selected = document.getElementById(id)
 
     currentStatus = id
     console.log(currentStatus);
-    // console.log(selected);
-
-    // adding black bg for current button
+    
+    
     selected.classList.remove('bg-gray-300', 'text-black')
     selected.classList.add('bg-black', 'text-white')
-    // step 1 finish
+   
 
-    // show and hidden particular section
-    // step 4 start
-    // filtering while clicking the filter button (All, Thriving, Struggling)
+
     if (id == 'interview-filter-btn') {
         allCardSection.classList.add('hidden');
         filterSection.classList.remove('hidden')
@@ -65,7 +62,7 @@ function toggleStyle(id) {
 }
 
 
-// step 2 delegation
+
 mainContainer.addEventListener('click', function (event) {
     if (event.target.classList.contains('interview-btn')) {
         const parenNode = event.target.parentNode.parentNode;
@@ -92,11 +89,10 @@ mainContainer.addEventListener('click', function (event) {
             interviewList.push(cardInfo)
         }
 
-        // step 2 finish
-        // removing the plant from struggling list
+        
         rejectedList = rejectedList.filter(item => item.companyName != cardInfo.companyName)
 
-        // after remove rerender the html
+        
         if (currentStatus == 'rejected-filter-btn') {
             renderRejected()
         }
@@ -129,12 +125,12 @@ mainContainer.addEventListener('click', function (event) {
             rejectedList.push(cardInfo)
         }
 
-        // removing the plant from thriving list
+        
         interviewList = interviewList.filter(item => item.companyName != cardInfo.companyName)
 
-        // console.log(thrivingList);
+        
 
-        // after remove rerender the html
+        
         if (currentStatus == "interview-filter-btn") {
             renderInterview();
         }
@@ -148,10 +144,10 @@ mainContainer.addEventListener('click', function (event) {
 
         const companyName = parentNode.querySelector('.companyName').innerText;
 
-        // remove from interview list
+        
         interviewList = interviewList.filter(item => item.companyName !== companyName);
 
-        // remove from rejected list
+        
         rejectedList = rejectedList.filter(item => item.companyName !== companyName);
 
 
@@ -172,12 +168,12 @@ mainContainer.addEventListener('click', function (event) {
 
 });
 
-// step 3  html file create
+
 function renderInterview() {
-    // make the filterSection empty every time
+    
     filterSection.innerHTML = ''
 
-    // crating innerHtml
+    
     for (let interview of interviewList) {
         console.log(interview);
 
@@ -233,9 +229,9 @@ function renderInterview() {
 }
 
 function renderRejected() {
-    // make the filterSection empty every time
+    
     filterSection.innerHTML = ''
-    // crating innerHtml
+    
     for (let rejected of rejectedList) {
 
         let div = document.createElement('div');
